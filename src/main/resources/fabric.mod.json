@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "ultrares",
+  "version": "${version}",
+  "name": "UltraRes",
+  "description": "Erhöht die interne Render-Auflösung (Supersampling) mit Live-Pixelanzeige – kompatibel mit Sodium.",
+  "authors": [
+    "UltraRes"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.ultrares.UltraResClient"
+    ]
+  },
+  "mixins": [
+    "ultrares.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "sodium": "*"
+  }
+}

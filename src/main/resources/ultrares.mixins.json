@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.example.ultrares.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "WindowMixin",
+    "MinecraftClientMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
