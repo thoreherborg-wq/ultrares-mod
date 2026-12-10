@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Window.class)
@@ -14,6 +15,7 @@ public abstract class WindowMixin implements RealWindowSize {
 
     @Shadow private int framebufferWidth;
     @Shadow private int framebufferHeight;
+    @Shadow private double scaleFactor;
 
     @Override
     public int ultrares$getRealFramebufferWidth() {
@@ -36,6 +38,14 @@ public abstract class WindowMixin implements RealWindowSize {
     private void onGetFramebufferHeight(CallbackInfoReturnable<Integer> cir) {
         if (UltraResConfig.enabled && UltraResConfig.renderScale != 1.0f) {
             cir.setReturnValue(UltraResConfig.getScaledHeight(this.framebufferHeight));
+        }
+    }
+
+    // Hält das GUI und die Fensterposition exakt auf der echten Bildschirmgröße
+    @Inject(method = "setScaleFactor", at = @At("TAIL"))
+    private void onSetScaleFactor(double scaleFactor, CallbackInfo ci) {
+        if (UltraResConfig.enabled && UltraResConfig.renderScale != 1.0f) {
+            this.scaleFactor = scaleFactor;
         }
     }
 }
